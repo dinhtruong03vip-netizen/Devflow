@@ -1,0 +1,890 @@
+[
+  {
+    "file": "05_refresh-token.docx",
+    "title": "Bài 05. Làm mới token",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\TokenService.java",
+        "sha256": "4c89aac9c5a3c4a664883b08f7c72ec2b9cebcb8a7a0c629a1470934b5178e89",
+        "methods": [
+          "refresh",
+          "opaqueToken",
+          "hash",
+          "unauthorized"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AuthSessionRepository.java",
+        "sha256": "eeed2dfad3a62b651ffa00a2980519c2bc61b89529f5577b4be5d8a8fd41ab04",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AccountRequests.java",
+        "sha256": "5e13d9ecd8522e0676a404d9210e472be57e4d34c24afc27369a438c9952708a",
+        "methods": [
+          "Refresh"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AuthController.java",
+        "sha256": "ef2466805cf325a39263db6e9bc97176aec51d36f51d7a263968a10c298bc2fb",
+        "methods": [
+          "refresh"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "06_logout.docx",
+    "title": "Bài 06. Đăng xuất và thu hồi phiên",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AuthController.java",
+        "sha256": "ef2466805cf325a39263db6e9bc97176aec51d36f51d7a263968a10c298bc2fb",
+        "methods": [
+          "logout"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\TokenService.java",
+        "sha256": "4c89aac9c5a3c4a664883b08f7c72ec2b9cebcb8a7a0c629a1470934b5178e89",
+        "methods": [
+          "logout"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AuthSessionRepository.java",
+        "sha256": "eeed2dfad3a62b651ffa00a2980519c2bc61b89529f5577b4be5d8a8fd41ab04",
+        "methods": [
+          "revoke"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\ActiveSessionFilter.java",
+        "sha256": "4a0b7c5814b313725693bb2b28335fee028ca54341ecc8f59faed39890c9a16b",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\SessionAuthenticationService.java",
+        "sha256": "127b112f6b5e60e3f91d75d93124d920db6dca27b1d8cdb3d2beb8a6538197f5",
+        "methods": []
+      }
+    ]
+  },
+  {
+    "file": "07_ho-so.docx",
+    "title": "Bài 07. Đọc và sửa hồ sơ cá nhân",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AuthController.java",
+        "sha256": "ef2466805cf325a39263db6e9bc97176aec51d36f51d7a263968a10c298bc2fb",
+        "methods": [
+          "currentUser",
+          "profile"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AuthService.java",
+        "sha256": "ae5415f5a327a17dc182c4b6688ef0a603b2cc29d1a2d4433975c258b72ed3ee",
+        "methods": [
+          "currentUser",
+          "updateProfile"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AccountRequests.java",
+        "sha256": "5e13d9ecd8522e0676a404d9210e472be57e4d34c24afc27369a438c9952708a",
+        "methods": [
+          "Profile"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\UserResponse.java",
+        "sha256": "87d248913445167fb9a5a71adb4da66baea70accaeae0854ef976089a61f890f",
+        "methods": []
+      }
+    ]
+  },
+  {
+    "file": "08_doi-mat-khau.docx",
+    "title": "Bài 08. Đổi mật khẩu và kết thúc mọi phiên",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AuthController.java",
+        "sha256": "ef2466805cf325a39263db6e9bc97176aec51d36f51d7a263968a10c298bc2fb",
+        "methods": [
+          "password"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AuthService.java",
+        "sha256": "ae5415f5a327a17dc182c4b6688ef0a603b2cc29d1a2d4433975c258b72ed3ee",
+        "methods": [
+          "changePassword",
+          "invalidCredentials"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AccountRequests.java",
+        "sha256": "5e13d9ecd8522e0676a404d9210e472be57e4d34c24afc27369a438c9952708a",
+        "methods": [
+          "Password"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AuthSessionRepository.java",
+        "sha256": "eeed2dfad3a62b651ffa00a2980519c2bc61b89529f5577b4be5d8a8fd41ab04",
+        "methods": [
+          "revokeAll"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "09_phan-quyen.docx",
+    "title": "Bài 09. Phân quyền và cách ly workspace",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\AccessControl.java",
+        "sha256": "a2405107dc7bf173642907648949fde358efd89f64854e13963c96bcd7d82c0e",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\Types.java",
+        "sha256": "9c7dae04322f1b9b89c7b4fa621c5af2c6a353d7c343e5a15b64103126eb1535",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": [
+          "actor"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "10_workspace.docx",
+    "title": "Bài 10. Tạo, đọc, sửa và xóa workspace",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceController.java",
+        "sha256": "1ee65b36f82887dc86da428e422811416f7e24c1c0302a05a4d6d59af8b718cb",
+        "methods": [
+          "create",
+          "list",
+          "get",
+          "update",
+          "delete"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceService.java",
+        "sha256": "c93cf202e44e8b3ce385ace7fb462ff7fe6885e98d243ce1dbf9d3d906583e63",
+        "methods": [
+          "create",
+          "list",
+          "get",
+          "update",
+          "delete",
+          "lock",
+          "owner",
+          "view"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceRepository.java",
+        "sha256": "334463f4d2de77f9bf9bb5084e977d07c6ef6af45cc909d3f3b11a4d3c071074",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\Workspace.java",
+        "sha256": "2b14e94f0d2a92cf0f6d059f7e9cfc8b815ba884c521e17131a50fbadb6b1419",
+        "methods": []
+      }
+    ]
+  },
+  {
+    "file": "11_them-thanh-vien.docx",
+    "title": "Bài 11. Xem và thêm thành viên",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceController.java",
+        "sha256": "1ee65b36f82887dc86da428e422811416f7e24c1c0302a05a4d6d59af8b718cb",
+        "methods": [
+          "members",
+          "add"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceService.java",
+        "sha256": "c93cf202e44e8b3ce385ace7fb462ff7fe6885e98d243ce1dbf9d3d906583e63",
+        "methods": [
+          "members",
+          "add",
+          "validateRole",
+          "memberView"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceMemberRepository.java",
+        "sha256": "376bf8895a376d743fe5294469aa7511d1997b2ed5463b220623936f531f5cde",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceMember.java",
+        "sha256": "05401be855ca58e5b1d991bf9b494e9cd622f9bdb1c63881fa852c4b6d3fc7b5",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": [
+          "MemberRequest",
+          "MemberView"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "12_doi-vai-tro.docx",
+    "title": "Bài 12. Đổi vai trò thành viên",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceController.java",
+        "sha256": "1ee65b36f82887dc86da428e422811416f7e24c1c0302a05a4d6d59af8b718cb",
+        "methods": [
+          "role"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceService.java",
+        "sha256": "c93cf202e44e8b3ce385ace7fb462ff7fe6885e98d243ce1dbf9d3d906583e63",
+        "methods": [
+          "role",
+          "validateRole"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueRepository.java",
+        "sha256": "537bcf0705ae42b0df0575c7f568382d409a2934f430cb000648f75fefbaa6a2",
+        "methods": [
+          "unassignFromWorkspace"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": [
+          "RoleRequest"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "13_roi-workspace.docx",
+    "title": "Bài 13. Xóa thành viên và tự rời nhóm",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceController.java",
+        "sha256": "1ee65b36f82887dc86da428e422811416f7e24c1c0302a05a4d6d59af8b718cb",
+        "methods": [
+          "remove"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceService.java",
+        "sha256": "c93cf202e44e8b3ce385ace7fb462ff7fe6885e98d243ce1dbf9d3d906583e63",
+        "methods": [
+          "remove"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueRepository.java",
+        "sha256": "537bcf0705ae42b0df0575c7f568382d409a2934f430cb000648f75fefbaa6a2",
+        "methods": [
+          "unassignFromWorkspace"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "14_chuyen-owner.docx",
+    "title": "Bài 14. Chuyển chủ sở hữu workspace",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceController.java",
+        "sha256": "1ee65b36f82887dc86da428e422811416f7e24c1c0302a05a4d6d59af8b718cb",
+        "methods": [
+          "owner"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceService.java",
+        "sha256": "c93cf202e44e8b3ce385ace7fb462ff7fe6885e98d243ce1dbf9d3d906583e63",
+        "methods": [
+          "transfer",
+          "owner"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": [
+          "OwnerRequest"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "15_du-an.docx",
+    "title": "Bài 15. Quản lý và lưu trữ dự án",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ProjectController.java",
+        "sha256": "f338bc59638da713e43ec972eb0bae9c4ed8ee8af55a095fcf4d9151811211ea",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ProjectService.java",
+        "sha256": "f40fbd92d15160b2216e0498ea9a30c099fc9e489c17acd01aa3c4c986205cf7",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ProjectRepository.java",
+        "sha256": "5b6fb11bed5db2a26edf5a35d9e601ff2c40897733cb5997dcc730994e6073ff",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\Project.java",
+        "sha256": "841a675d1e882dc3cb91a21503d8e2521773caf1f7b65301f729fbb41018d68f",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": [
+          "ProjectRequest",
+          "ProjectUpdate",
+          "ProjectView"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "16_tao-cong-viec.docx",
+    "title": "Bài 16. Tạo công việc và giao người",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueController.java",
+        "sha256": "0932b879e3bed1c34597fef22359596da96874f9eb0b15061619cebcf4193eab",
+        "methods": [
+          "create"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueService.java",
+        "sha256": "e3f47c537412b40023b15d6f143511f09a6766a899f87138808a0fd80d0ef0fd",
+        "methods": [
+          "create",
+          "assignee",
+          "sameSprint",
+          "sprint",
+          "assigned"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": [
+          "IssueRequest",
+          "IssueView"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "17_tim-cong-viec.docx",
+    "title": "Bài 17. Đọc, lọc và phân trang công việc",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueController.java",
+        "sha256": "0932b879e3bed1c34597fef22359596da96874f9eb0b15061619cebcf4193eab",
+        "methods": [
+          "get",
+          "list"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueService.java",
+        "sha256": "e3f47c537412b40023b15d6f143511f09a6766a899f87138808a0fd80d0ef0fd",
+        "methods": [
+          "get",
+          "list"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": [
+          "PageResult",
+          "page"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueRepository.java",
+        "sha256": "537bcf0705ae42b0df0575c7f568382d409a2934f430cb000648f75fefbaa6a2",
+        "methods": []
+      }
+    ]
+  },
+  {
+    "file": "18_sua-cong-viec.docx",
+    "title": "Bài 18. Cập nhật công việc và xử lý xung đột",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueController.java",
+        "sha256": "0932b879e3bed1c34597fef22359596da96874f9eb0b15061619cebcf4193eab",
+        "methods": [
+          "update"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueService.java",
+        "sha256": "e3f47c537412b40023b15d6f143511f09a6766a899f87138808a0fd80d0ef0fd",
+        "methods": [
+          "update"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": [
+          "IssueUpdate",
+          "version"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\BaseEntity.java",
+        "sha256": "08505283755aac821424d03dfa61e704531c399a3201f3f8c9dce0d3e0a7abe1",
+        "methods": []
+      }
+    ]
+  },
+  {
+    "file": "19_xoa-cong-viec.docx",
+    "title": "Bài 19. Xóa công việc và dữ liệu liên quan",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueController.java",
+        "sha256": "0932b879e3bed1c34597fef22359596da96874f9eb0b15061619cebcf4193eab",
+        "methods": [
+          "delete"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueService.java",
+        "sha256": "e3f47c537412b40023b15d6f143511f09a6766a899f87138808a0fd80d0ef0fd",
+        "methods": [
+          "delete"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "20_kanban.docx",
+    "title": "Bài 20. Kanban và thứ tự kéo thả",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueController.java",
+        "sha256": "0932b879e3bed1c34597fef22359596da96874f9eb0b15061619cebcf4193eab",
+        "methods": [
+          "board",
+          "move"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueService.java",
+        "sha256": "e3f47c537412b40023b15d6f143511f09a6766a899f87138808a0fd80d0ef0fd",
+        "methods": [
+          "board",
+          "move"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": [
+          "MoveRequest"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "21_cong-viec-con.docx",
+    "title": "Bài 21. Công việc con và kế thừa sprint",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueService.java",
+        "sha256": "e3f47c537412b40023b15d6f143511f09a6766a899f87138808a0fd80d0ef0fd",
+        "methods": [
+          "create",
+          "subtasks",
+          "update",
+          "move"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueController.java",
+        "sha256": "0932b879e3bed1c34597fef22359596da96874f9eb0b15061619cebcf4193eab",
+        "methods": [
+          "subtasks"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "22_quan-ly-sprint.docx",
+    "title": "Bài 22. Tạo, sửa, đọc và xóa sprint",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\SprintController.java",
+        "sha256": "a2e150a1a2adc3209afc7fd017ff052f59b282b9594a58bbcde544e140d53e10",
+        "methods": [
+          "create",
+          "list",
+          "get",
+          "update",
+          "delete"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\SprintService.java",
+        "sha256": "b9c108bdd663a07a7a7855a48405197f69ed809aabe1dedfa5c22010d9fcbaef",
+        "methods": [
+          "create",
+          "list",
+          "get",
+          "update",
+          "delete",
+          "find",
+          "dates",
+          "manage"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\SprintRepository.java",
+        "sha256": "df59d8e9271386537adb88af666e7163bd360d13e42ea91c283bdcf33eeb18a2",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\Sprint.java",
+        "sha256": "e6053b1dcbf06c9ad57a1caab266af60ea4d777ce6e4186bf4a44b320408b36a",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": [
+          "SprintRequest",
+          "SprintUpdate",
+          "SprintView"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "23_bat-dau-sprint.docx",
+    "title": "Bài 23. Bắt đầu sprint",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\SprintController.java",
+        "sha256": "a2e150a1a2adc3209afc7fd017ff052f59b282b9594a58bbcde544e140d53e10",
+        "methods": [
+          "start"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\SprintService.java",
+        "sha256": "b9c108bdd663a07a7a7855a48405197f69ed809aabe1dedfa5c22010d9fcbaef",
+        "methods": [
+          "start",
+          "manage"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\SprintRepository.java",
+        "sha256": "df59d8e9271386537adb88af666e7163bd360d13e42ea91c283bdcf33eeb18a2",
+        "methods": []
+      }
+    ]
+  },
+  {
+    "file": "24_ket-thuc-sprint.docx",
+    "title": "Bài 24. Kết thúc sprint",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\SprintController.java",
+        "sha256": "a2e150a1a2adc3209afc7fd017ff052f59b282b9594a58bbcde544e140d53e10",
+        "methods": [
+          "complete"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\SprintService.java",
+        "sha256": "b9c108bdd663a07a7a7855a48405197f69ed809aabe1dedfa5c22010d9fcbaef",
+        "methods": [
+          "complete"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueService.java",
+        "sha256": "e3f47c537412b40023b15d6f143511f09a6766a899f87138808a0fd80d0ef0fd",
+        "methods": [
+          "sprint"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "25_binh-luan.docx",
+    "title": "Bài 25. Bình luận trong công việc",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\CommentController.java",
+        "sha256": "9fbb99f6c4cd7f9e34ceb7c9303908a4aeb75e4ee2e61e9291e8c11786bb007c",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\CommentService.java",
+        "sha256": "9c9f08288cf4196c6d3c19e11656920aefd520b37ac3358fe9870e611a3851f9",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueComment.java",
+        "sha256": "05a945167a0c32a0eb5531c67f44d90dd72e734f4e24fbf9b74634c3ddb9e18e",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueCommentRepository.java",
+        "sha256": "ea24aeca83083bd0dcfe4a0347fccf4806503bed12bc0f30d310f9cfbe783c7a",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": [
+          "CommentRequest",
+          "CommentUpdate",
+          "CommentView"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "26_thong-bao.docx",
+    "title": "Bài 26. Hộp thư và đánh dấu đã đọc",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\NotificationController.java",
+        "sha256": "e4adaa52898b8cbeb577e943da26f21608b68bb6d65b92ed06418ee40a714d14",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\NotificationService.java",
+        "sha256": "ba8170b85d0bd49d2c005a8540e5e3384a696bf4dd84d8192aa0885626ae8666",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\NotificationRepository.java",
+        "sha256": "0d1753e25d92f1f362ef809be44b0d30d2310f0a51e66a8ca2405ecde02a7920",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\Notification.java",
+        "sha256": "deb974de6380efb46af39e849bd35b5d39495678211153c5c232c8a37a2f0bab",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\DomainEvents.java",
+        "sha256": "08070bb054bb5bbb050b7711dc68ff6aea2014daf70c2da5bc2eddf059a960b0",
+        "methods": []
+      }
+    ]
+  },
+  {
+    "file": "27_nhac-deadline.docx",
+    "title": "Bài 27. Nhắc hạn và công việc quá hạn",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\DeadlineReminderService.java",
+        "sha256": "8accbb070d1b8de6842a842d94fa83292db585c98a9863b3279f78eb8ae6d334",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueRepository.java",
+        "sha256": "537bcf0705ae42b0df0575c7f568382d409a2934f430cb000648f75fefbaa6a2",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\NotificationRepository.java",
+        "sha256": "0d1753e25d92f1f362ef809be44b0d30d2310f0a51e66a8ca2405ecde02a7920",
+        "methods": [
+          "existsByUserIdAndIssueIdAndTypeAndCreatedAtAfter"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "28_thong-ke.docx",
+    "title": "Bài 28. Thống kê tiến độ dự án",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueController.java",
+        "sha256": "0932b879e3bed1c34597fef22359596da96874f9eb0b15061619cebcf4193eab",
+        "methods": [
+          "statistics"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueService.java",
+        "sha256": "e3f47c537412b40023b15d6f143511f09a6766a899f87138808a0fd80d0ef0fd",
+        "methods": [
+          "statistics"
+        ]
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": [
+          "Statistics"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "29_websocket.docx",
+    "title": "Bài 29. WebSocket và cập nhật realtime",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WebSocketConfiguration.java",
+        "sha256": "b4428b03d54a30e61479f8c42ef35c9b304762be1e1040c4296e52e6f661b91a",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\RealtimeGateway.java",
+        "sha256": "2c780d36b54db2a6504a1e796e4b80db6bcbb2e7b684220fc1f05a9b826db1cd",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\DomainEvents.java",
+        "sha256": "08070bb054bb5bbb050b7711dc68ff6aea2014daf70c2da5bc2eddf059a960b0",
+        "methods": []
+      }
+    ]
+  },
+  {
+    "file": "30_dto-phan-trang-version.docx",
+    "title": "Bài 30. DTO, phân trang và version",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\ApiModels.java",
+        "sha256": "2e639a3bd3b41eaa07ea7346259e2187404dc298899b59e541c9b4520d1cd6ce",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\Types.java",
+        "sha256": "9c7dae04322f1b9b89c7b4fa621c5af2c6a353d7c343e5a15b64103126eb1535",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\BaseEntity.java",
+        "sha256": "08505283755aac821424d03dfa61e704531c399a3201f3f8c9dce0d3e0a7abe1",
+        "methods": []
+      }
+    ]
+  },
+  {
+    "file": "31_xu-ly-loi.docx",
+    "title": "Bài 31. Validation và phản hồi lỗi",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\common\\ApiExceptionHandler.java",
+        "sha256": "918b7ab0eb7309409d5936473f6e10f108c13149a53d795eabb6f86139303acd",
+        "methods": []
+      }
+    ]
+  },
+  {
+    "file": "32_entity-database.docx",
+    "title": "Bài 32. Entity và cấu trúc database nghiệp vụ",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\BaseEntity.java",
+        "sha256": "08505283755aac821424d03dfa61e704531c399a3201f3f8c9dce0d3e0a7abe1",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\Workspace.java",
+        "sha256": "2b14e94f0d2a92cf0f6d059f7e9cfc8b815ba884c521e17131a50fbadb6b1419",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\WorkspaceMember.java",
+        "sha256": "05401be855ca58e5b1d991bf9b494e9cd622f9bdb1c63881fa852c4b6d3fc7b5",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\Project.java",
+        "sha256": "841a675d1e882dc3cb91a21503d8e2521773caf1f7b65301f729fbb41018d68f",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\Sprint.java",
+        "sha256": "e6053b1dcbf06c9ad57a1caab266af60ea4d777ce6e4186bf4a44b320408b36a",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\Issue.java",
+        "sha256": "b32ae93f04c5999fd12cc18c69ef3bf4aed70be5c848322ad031f91b05b3e06b",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\IssueComment.java",
+        "sha256": "05a945167a0c32a0eb5531c67f44d90dd72e734f4e24fbf9b74634c3ddb9e18e",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\work\\Notification.java",
+        "sha256": "deb974de6380efb46af39e849bd35b5d39495678211153c5c232c8a37a2f0bab",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\auth\\AuthSession.java",
+        "sha256": "d926d18980da1274f373e523c83ceeac1f661ed216c8eeaf2ed6233c8d0be3e2",
+        "methods": []
+      }
+    ]
+  },
+  {
+    "file": "33_khoi-dong-cau-hinh.docx",
+    "title": "Bài 33. Khởi động, cấu hình và migration",
+    "sources": [
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\PtpmudBackendApplication.java",
+        "sha256": "035979d6393018c5ece1355eddf46f5679627ac31ae0e22088a5151c52416d5b",
+        "methods": []
+      },
+      {
+        "file": "src\\main\\java\\com\\vn\\ptpmud_backend\\system\\SystemController.java",
+        "sha256": "6076604d11708230e10b25f3d2e52904d60eb2de0a483eb5f1154537fc50022e",
+        "methods": []
+      }
+    ]
+  },
+  {
+    "file": "34_kiem-thu.docx",
+    "title": "Bài 34. Đọc kiểm thử backend",
+    "sources": []
+  }
+]

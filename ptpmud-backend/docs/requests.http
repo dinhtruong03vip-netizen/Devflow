@@ -1,0 +1,72 @@
+@base = http://localhost:8080/api/v1
+@token = paste-access-token-here
+@workspaceId = paste-workspace-uuid-here
+@projectId = paste-project-uuid-here
+@issueId = paste-issue-uuid-here
+
+### Register (use a new email)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{"email":"developer@example.com","displayName":"Developer","password":"Learning123!"}
+
+### Login: copy accessToken into @token
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"email":"developer@example.com","password":"Learning123!"}
+
+### Current user
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+### Create workspace: copy id into @workspaceId
+POST {{base}}/workspaces
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"name":"DevFlow Team","description":"Desktop application team"}
+
+### Create project: copy id into @projectId
+POST {{base}}/workspaces/{{workspaceId}}/projects
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"key":"APP","name":"Desktop App","description":"Flutter client"}
+
+### Create issue: copy id into @issueId
+POST {{base}}/projects/{{projectId}}/issues
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"title":"Build login screen","type":"TASK","priority":"HIGH","dueDate":"2026-12-31"}
+
+### Move (use latest issue version)
+POST {{base}}/issues/{{issueId}}/move
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"status":"IN_PROGRESS","beforeIssueId":null,"version":0}
+
+### Board
+GET {{base}}/projects/{{projectId}}/board
+Authorization: Bearer {{token}}
+
+### Statistics
+GET {{base}}/projects/{{projectId}}/statistics
+Authorization: Bearer {{token}}
+
+### Comment
+POST {{base}}/issues/{{issueId}}/comments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"body":"Backend API is ready for the desktop client."}
+
+### Own notifications
+GET {{base}}/notifications?unreadOnly=true
+Authorization: Bearer {{token}}
+
+### Logout (current token becomes invalid)
+POST {{base}}/auth/logout
+Authorization: Bearer {{token}}

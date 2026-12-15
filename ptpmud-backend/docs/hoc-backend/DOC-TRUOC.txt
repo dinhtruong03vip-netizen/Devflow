@@ -1,0 +1,1 @@
+﻿Mở 00_Muc-luc-va-cach-hoc.docx trước, sau đó đọc bài 05 đến 34. File .docx mở bằng Microsoft Word. Mỗi bảng code ghi số dòng nguồn và giải thích tương ứng. Các file nguồn nằm trong ptpmud-backend/src. Không cần chạy lại hay cài lại backend để đọc tài liệu.
