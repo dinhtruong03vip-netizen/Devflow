@@ -170,6 +170,32 @@ public final class ApiModels {
             UUID beforeIssueId,
             @NotNull @PositiveOrZero Long version) {}
 
+    public record SubmissionRequest(
+            @NotBlank @Size(max = 2048) String url,
+            @Size(max = 5000) String note,
+            @NotNull @PositiveOrZero Long version) {}
+
+    public record ReviewRequest(
+            @NotNull ReviewDecision decision, @Size(max = 5000) String comment) {}
+
+    public record SubmissionView(
+            UUID id,
+            UUID issueId,
+            UUID submittedBy,
+            String url,
+            String note,
+            SubmissionStatus status,
+            UUID reviewedBy,
+            String reviewComment,
+            Instant reviewedAt,
+            Instant createdAt) {
+        static SubmissionView of(IssueSubmission s) {
+            return new SubmissionView(
+                    s.id, s.issueId, s.submittedBy, s.url, s.note, s.status,
+                    s.reviewedBy, s.reviewComment, s.reviewedAt, s.createdAt);
+        }
+    }
+
     public record IssueView(
             UUID id,
             UUID projectId,

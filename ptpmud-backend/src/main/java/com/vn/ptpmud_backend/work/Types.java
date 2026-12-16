@@ -32,6 +32,17 @@ public final class Types {
         STORY
     }
 
+    public enum SubmissionStatus {
+        PENDING,
+        APPROVED,
+        CHANGES_REQUESTED
+    }
+
+    public enum ReviewDecision {
+        APPROVE,
+        REQUEST_CHANGES
+    }
+
     public enum SprintStatus {
         PLANNED,
         ACTIVE,

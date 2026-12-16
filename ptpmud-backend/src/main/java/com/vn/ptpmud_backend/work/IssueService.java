@@ -22,6 +22,7 @@ import java.util.stream.Collectors;
 @Transactional
 class IssueService {
     final IssueRepository issues;
+    final IssueSubmissionRepository submissions;
     final ProjectService projects;
     final SprintService sprints;
     final AccessControl access;
@@ -31,6 +32,7 @@ class IssueService {
 
     IssueService(
             IssueRepository issues,
+            IssueSubmissionRepository submissions,
             ProjectService projects,
             SprintService sprints,
             AccessControl access,
@@ -38,6 +40,7 @@ class IssueService {
             NotificationService notices,
             EntityManager entityManager) {
         this.issues = issues;
+        this.submissions = submissions;
         this.projects = projects;
         this.sprints = sprints;
         this.access = access;
@@ -167,6 +170,12 @@ class IssueService {
         entityManager.refresh(i);
         access.writableProject(p.id, actor);
         ApiModels.version(i, request.version());
+        if (submissions.findFirstByIssueIdOrderByCreatedAtDescIdDesc(id)
+                .filter(s -> s.status == SubmissionStatus.PENDING)
+                .isPresent())
+            throw error(
+                    HttpStatus.CONFLICT,
+                    "Review the pending submission before editing this issue.");
         assignee(p, request.assigneeId());
         sprint(p, request.sprintId(), i.sprintId);
         if (i.parentId != null
@@ -196,6 +205,22 @@ class IssueService {
         entityManager.refresh(i);
         access.writableProject(p.id, actor);
         ApiModels.version(i, request.version());
+        Optional<IssueSubmission> latestSubmission =
+                submissions.findFirstByIssueIdOrderByCreatedAtDescIdDesc(id);
+        if (latestSubmission.filter(s -> s.status == SubmissionStatus.PENDING).isPresent()
+                && request.status() != IssueStatus.IN_REVIEW)
+            throw error(
+                    HttpStatus.CONFLICT,
+                    "Review the pending submission before moving this issue.");
+        if (request.status() == IssueStatus.IN_REVIEW
+                && latestSubmission.filter(s -> s.status == SubmissionStatus.PENDING).isEmpty())
+            throw error(HttpStatus.CONFLICT, "Submit a deliverable link before requesting review.");
+        if (request.status() == IssueStatus.DONE
+                && i.status != IssueStatus.DONE
+                && i.assigneeId != null)
+            throw error(
+                    HttpStatus.CONFLICT,
+                    "Assigned work must be completed by reviewing its submitted link.");
         if (request.status() == IssueStatus.DONE
                 && issues.existsByParentIdAndStatusNot(id, IssueStatus.DONE))
             throw error(
