@@ -10,8 +10,16 @@ foreach ($entry in @('pom.xml', 'mvnw.cmd', '.mvn', 'src')) {
 # Java's Windows launcher can mishandle accented paths. Build in an ASCII temp directory.
 $cachedMaven = Join-Path $cacheRoot 'maven'
 if (-not (Test-Path (Join-Path $cachedMaven 'bin/mvn.cmd'))) {
-    $existing = Get-ChildItem (Join-Path $projectRoot '.maven-user-home') -Recurse -Filter mvn.cmd -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($existing) { Copy-Item -LiteralPath $existing.Directory.Parent.FullName -Destination $cachedMaven -Recurse }
+    $cachedCommand = Get-ChildItem $cachedMaven -Recurse -Filter mvn.cmd -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($cachedCommand) {
+        $cachedMaven = $cachedCommand.Directory.Parent.FullName
+    } else {
+        $existing = Get-ChildItem (Join-Path $projectRoot '.maven-user-home') -Recurse -Filter mvn.cmd -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($existing) {
+            New-Item -ItemType Directory -Path $cachedMaven -Force | Out-Null
+            Get-ChildItem -LiteralPath $existing.Directory.Parent.FullName -Force | Copy-Item -Destination $cachedMaven -Recurse -Force
+        }
+    }
 }
 $repository = Join-Path $cacheRoot 'repository'
 $existingRepository = Join-Path $projectRoot '.maven-repository'
