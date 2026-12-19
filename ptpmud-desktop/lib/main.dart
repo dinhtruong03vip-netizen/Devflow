@@ -65,6 +65,15 @@ class _DevFlowAppState extends State<DevFlowApp> {
         debugShowCheckedModeBanner: false,
         scaffoldMessengerKey: messenger,
         theme: devflowTheme(),
+        builder: (context, child) {
+          final media = MediaQuery.of(context);
+          return MediaQuery(
+            data: media.copyWith(
+              textScaler: _DesktopTextScaler(media.textScaler),
+            ),
+            child: child!,
+          );
+        },
         locale: const Locale('vi', 'VN'),
         supportedLocales: const [Locale('vi', 'VN'), Locale('en')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -76,6 +85,25 @@ class _DevFlowAppState extends State<DevFlowApp> {
       );
     },
   );
+}
+
+class _DesktopTextScaler extends TextScaler {
+  final TextScaler system;
+  const _DesktopTextScaler(this.system);
+
+  @override
+  double scale(double fontSize) =>
+      system.scale(fontSize + (fontSize * .2).clamp(0.0, 2.0));
+
+  @override
+  double get textScaleFactor => scale(14) / 14;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _DesktopTextScaler && other.system == system;
+
+  @override
+  int get hashCode => system.hashCode;
 }
 
 class _Splash extends StatelessWidget {

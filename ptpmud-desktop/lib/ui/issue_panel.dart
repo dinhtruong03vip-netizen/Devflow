@@ -659,27 +659,17 @@ class _IssuePanelState extends State<IssuePanel> {
                                   ],
                                 ),
                               ),
-                              const SizedBox(height: 27),
-                              const Text(
-                                'Mô tả',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
+                              if (current.description?.trim().isNotEmpty ==
+                                  true) ...[
+                                const SizedBox(height: 24),
+                                SelectableText(
+                                  current.description!,
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    height: 1.6,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 10),
-                              SelectableText(
-                                current.description?.isNotEmpty == true
-                                    ? current.description!
-                                    : 'Chưa có mô tả. Thêm bối cảnh để cả nhóm hiểu rõ công việc.',
-                                style: TextStyle(
-                                  color: current.description?.isNotEmpty == true
-                                      ? Palette.ink
-                                      : Palette.muted,
-                                  fontSize: 13,
-                                  height: 1.8,
-                                ),
-                              ),
+                              ],
                               const SizedBox(height: 28),
                               Row(
                                 children: [
@@ -713,16 +703,15 @@ class _IssuePanelState extends State<IssuePanel> {
                                     ),
                                 ],
                               ),
-                              if (submissions.isEmpty)
-                                const Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 12),
-                                  child: Text(
-                                    'Người được giao chuyển công việc sang “Đang thực hiện”, rồi chọn “Gửi link” để yêu cầu duyệt.',
-                                    style: TextStyle(
-                                      color: Palette.muted,
-                                      fontSize: 12,
-                                      height: 1.5,
-                                    ),
+                              if (editable &&
+                                  current.assigneeId == store.account?.id &&
+                                  !current.closed &&
+                                  current.status != 'IN_PROGRESS')
+                                const Text(
+                                  'Chuyển sang “Đang thực hiện” để gửi link.',
+                                  style: TextStyle(
+                                    color: Palette.muted,
+                                    fontSize: 12,
                                   ),
                                 ),
                               ...submissions.map((submission) {
@@ -898,15 +887,8 @@ class _IssuePanelState extends State<IssuePanel> {
                                       ),
                                   ],
                                 ),
-                                const SizedBox(height: 8),
-                                if (subtasks.isEmpty)
-                                  const Text(
-                                    'Chia công việc lớn thành những bước nhỏ hơn.',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Palette.muted,
-                                    ),
-                                  ),
+                                if (subtasks.isNotEmpty)
+                                  const SizedBox(height: 8),
                                 ...subtasks.map(
                                   (child) => ListTile(
                                     contentPadding: EdgeInsets.zero,
@@ -976,18 +958,8 @@ class _IssuePanelState extends State<IssuePanel> {
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 16),
-                              if (comments.isEmpty)
-                                const Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 15),
-                                  child: Text(
-                                    'Chưa có bình luận. Bắt đầu trao đổi cùng nhóm.',
-                                    style: TextStyle(
-                                      color: Palette.muted,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ),
+                              if (comments.isNotEmpty)
+                                const SizedBox(height: 16),
                               ...comments.map(commentCard),
                             ],
                           ),

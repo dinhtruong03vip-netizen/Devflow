@@ -29,7 +29,7 @@ class _MembersPageState extends State<MembersPage> {
       children: [
         PageHeading(
           'Thành viên',
-          '${store.members.length} người cùng xây dựng ${workspace?.name ?? 'workspace'}',
+          subtitle: '${store.members.length} thành viên',
           actions: [
             if (store.canManage)
               FilledButton.icon(
@@ -57,7 +57,6 @@ class _MembersPageState extends State<MembersPage> {
               ? const EmptyPanel(
                   icon: Icons.people_outline_rounded,
                   title: 'Không tìm thấy thành viên',
-                  message: 'Thử một tên hoặc địa chỉ email khác.',
                 )
               : LayoutBuilder(
                   builder: (context, constraints) => SingleChildScrollView(
@@ -327,11 +326,6 @@ class _MembersPageState extends State<MembersPage> {
                     ),
                   ),
                 ),
-        ),
-        const SizedBox(height: 15),
-        const Text(
-          'OWNER: toàn quyền · ADMIN: quản lý dự án · MEMBER: làm việc cùng nhóm · VIEWER: chỉ xem',
-          style: TextStyle(color: Palette.muted, fontSize: 10),
         ),
       ],
     );

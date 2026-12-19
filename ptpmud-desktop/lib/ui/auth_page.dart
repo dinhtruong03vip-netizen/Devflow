@@ -71,8 +71,6 @@ class _AuthPageState extends State<AuthPage> {
       await showEditor<bool>(
         context,
         title: 'Kết nối máy chủ',
-        subtitle:
-            'Dùng localhost khi backend chạy trên máy này. Nhập địa chỉ máy chủ của nhóm nếu sử dụng từ xa.',
         fields: (_, _, errors) => TextFormField(
           controller: input,
           autofocus: true,
@@ -147,6 +145,21 @@ class _AuthPageState extends State<AuthPage> {
                           const Brand(),
                           const SizedBox(height: 32),
                         ],
+                        Text(
+                          register ? 'Tham gia DevFlow' : 'Chào mừng trở lại!',
+                          style: Theme.of(context).textTheme.headlineLarge,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          register
+                              ? 'Tạo tài khoản để bắt đầu làm việc cùng nhóm.'
+                              : 'Đăng nhập để tiếp tục công việc của bạn.',
+                          style: const TextStyle(
+                            color: Palette.muted,
+                            fontSize: 13,
+                          ),
+                        ),
+                        const SizedBox(height: 26),
                         Container(
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
@@ -161,23 +174,6 @@ class _AuthPageState extends State<AuthPage> {
                           ),
                         ),
                         const SizedBox(height: 32),
-                        Text(
-                          register
-                              ? 'Bắt đầu cùng DevFlow'
-                              : 'Chào mừng trở lại!',
-                          style: Theme.of(context).textTheme.headlineLarge,
-                        ),
-                        const SizedBox(height: 9),
-                        Text(
-                          register
-                              ? 'Tạo tài khoản để cùng nhóm xây dựng những điều tốt hơn.'
-                              : 'Đăng nhập để tiếp tục công việc cùng nhóm của bạn.',
-                          style: const TextStyle(
-                            color: Palette.muted,
-                            height: 1.6,
-                          ),
-                        ),
-                        const SizedBox(height: 28),
                         Form(
                           key: form,
                           child: Column(
@@ -298,7 +294,7 @@ class _AuthPageState extends State<AuthPage> {
                                   const SizedBox(width: 8),
                                   const Flexible(
                                     child: Text(
-                                      'Ghi nhớ đăng nhập trên thiết bị này',
+                                      'Ghi nhớ đăng nhập',
                                       style: TextStyle(
                                         fontSize: 12,
                                         color: Palette.muted,
@@ -401,16 +397,6 @@ class _AuthPageState extends State<AuthPage> {
                               ),
                             ),
                           ),
-                        const SizedBox(height: 14),
-                        const Center(
-                          child: Text(
-                            'Không gian gọn gàng. Công việc rõ ràng.',
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: Palette.muted,
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                   ),
@@ -453,6 +439,23 @@ class _AuthPageState extends State<AuthPage> {
   );
 }
 
+class _DotGrid extends StatelessWidget {
+  const _DotGrid();
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 98,
+    child: Wrap(
+      spacing: 12,
+      runSpacing: 12,
+      children: List.filled(
+        28,
+        const Icon(Icons.circle, size: 3, color: Color(0x4084E8C8)),
+      ),
+    ),
+  );
+}
+
 class _WelcomeArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
@@ -460,13 +463,15 @@ class _WelcomeArt extends StatelessWidget {
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [Color(0xFF102E35), Color(0xFF17493F)],
+        colors: [Color(0xFF0E2934), Color(0xFF104740), Color(0xFF126659)],
       ),
     ),
     child: Stack(
       children: [
         Positioned(right: -130, top: -120, child: circle(420)),
         Positioned(left: -180, bottom: -220, child: circle(520)),
+        const Positioned(right: 46, top: 60, child: _DotGrid()),
+        const Positioned(left: 48, bottom: 40, child: _DotGrid()),
         Padding(
           padding: const EdgeInsets.fromLTRB(48, 42, 48, 30),
           child: Column(
@@ -474,88 +479,52 @@ class _WelcomeArt extends StatelessWidget {
             children: [
               const Brand(dark: true),
               const Spacer(),
-              const Text(
-                'KHÔNG GIAN CHO NHÓM PHÁT TRIỂN',
-                style: TextStyle(
-                  color: Color(0xFF92C7B9),
-                  fontSize: 10,
-                  letterSpacing: 2.1,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 20),
-              const Text(
-                'Cùng một nhịp.\nVề một đích.',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 46,
-                  height: 1.16,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -1.8,
-                ),
-              ),
-              const SizedBox(height: 20),
-              const Text(
-                'Từ ý tưởng đầu tiên đến lần phát hành tiếp theo.\nMọi dự án, công việc và trao đổi đều ở đây.',
-                style: TextStyle(
-                  color: Color(0xFFB4CCC6),
-                  fontSize: 14,
-                  height: 1.8,
-                ),
-              ),
-              const SizedBox(height: 38),
-              miniBoard(),
-              const SizedBox(height: 32),
-              const Wrap(
-                spacing: 23,
-                runSpacing: 10,
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.check_circle_outline_rounded,
-                        color: Color(0xFF70CEB0),
-                        size: 17,
-                      ),
-                      SizedBox(width: 9),
-                      Text(
-                        'Rõ kế hoạch',
-                        style: TextStyle(
-                          color: Color(0xFFCCE0D9),
-                          fontSize: 12,
+              Flexible(
+                flex: 7,
+                fit: FlexFit.tight,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: SizedBox(
+                    width: 540,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text.rich(
+                          TextSpan(
+                            text: 'Cùng lên kế hoạch.\n',
+                            children: [
+                              TextSpan(
+                                text: 'Cùng về đích.',
+                                style: TextStyle(color: Color(0xFF84E8C8)),
+                              ),
+                            ],
+                          ),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 45,
+                            height: 1.22,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -1.4,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.bolt_outlined,
-                        color: Color(0xFF70CEB0),
-                        size: 17,
-                      ),
-                      SizedBox(width: 7),
-                      Text(
-                        'Liền mạch cộng tác',
-                        style: TextStyle(
-                          color: Color(0xFFCCE0D9),
-                          fontSize: 12,
+                        const SizedBox(height: 17),
+                        const Text(
+                          'Phân công nhiệm vụ, theo dõi tiến độ và duyệt kết quả\nngay trên bảng công việc của nhóm.',
+                          style: TextStyle(
+                            fontSize: 15,
+                            height: 1.6,
+                            color: Color(0xFFC1DEDA),
+                          ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 43),
+                        ExcludeSemantics(child: miniBoard()),
+                      ],
+                    ),
                   ),
-                ],
+                ),
               ),
               const Spacer(),
-              Text(
-                'DevFlow  /  Làm việc cùng nhau, tốt hơn mỗi ngày.',
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: .4),
-                  fontSize: 10,
-                ),
-              ),
             ],
           ),
         ),
@@ -574,10 +543,17 @@ class _WelcomeArt extends StatelessWidget {
     ),
   );
   Widget miniBoard() => Transform.rotate(
-    angle: -.035,
+    angle: -.025,
     child: Container(
       padding: const EdgeInsets.all(17),
       decoration: BoxDecoration(
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x24052023),
+            blurRadius: 28,
+            offset: Offset(0, 14),
+          ),
+        ],
         color: Colors.white.withValues(alpha: .07),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: .12)),
@@ -585,14 +561,28 @@ class _WelcomeArt extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final (label, color, icon) in [
+          for (final (label, color, icon, task, initials) in [
             (
-              'Lên kế hoạch',
+              'Cần làm',
               const Color(0xFFF2C778),
               Icons.lightbulb_outline_rounded,
+              'Phác thảo ý tưởng',
+              'AN',
             ),
-            ('Cùng thực hiện', const Color(0xFF8BBEDD), Icons.code_rounded),
-            ('Về đích', const Color(0xFF76D8AD), Icons.check_rounded),
+            (
+              'Đang làm',
+              const Color(0xFF8BBEDD),
+              Icons.code_rounded,
+              'Tích hợp API',
+              'MK',
+            ),
+            (
+              'Hoàn thành',
+              const Color(0xFF76D8AD),
+              Icons.check_rounded,
+              'Thiết kế logo',
+              'LT',
+            ),
           ])
             Expanded(
               child: Padding(
@@ -609,7 +599,7 @@ class _WelcomeArt extends StatelessWidget {
                             label,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: .75),
-                              fontSize: 9,
+                              fontSize: 11,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -618,7 +608,7 @@ class _WelcomeArt extends StatelessWidget {
                     ),
                     const SizedBox(height: 13),
                     Container(
-                      height: 78,
+                      height: 108,
                       width: double.infinity,
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
@@ -628,13 +618,41 @@ class _WelcomeArt extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(icon, size: 18, color: color),
+                          Row(
+                            children: [
+                              Icon(icon, size: 21, color: color),
+                              const Spacer(),
+                              CircleAvatar(
+                                radius: 11,
+                                backgroundColor: color,
+                                child: Text(
+                                  initials,
+                                  style: const TextStyle(
+                                    fontSize: 8,
+                                    fontWeight: FontWeight.bold,
+                                    color: Palette.ink,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const Spacer(),
+                          Text(
+                            task,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                            ),
+                          ),
                           const Spacer(),
                           Container(
                             height: 5,
                             width: 64,
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: .22),
+                              color: color.withValues(alpha: .65),
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),

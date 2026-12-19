@@ -193,11 +193,12 @@ class Surface extends StatelessWidget {
 }
 
 class PageHeading extends StatelessWidget {
-  final String title, subtitle;
+  final String title;
+  final String? subtitle;
   final List<Widget> actions;
   const PageHeading(
-    this.title,
-    this.subtitle, {
+    this.title, {
+    this.subtitle,
     super.key,
     this.actions = const [],
   });
@@ -208,11 +209,13 @@ class PageHeading extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(title, style: Theme.of(context).textTheme.headlineMedium),
-          const SizedBox(height: 5),
-          Text(
-            subtitle,
-            style: const TextStyle(color: Palette.muted, fontSize: 13),
-          ),
+          if (subtitle != null) ...[
+            const SizedBox(height: 5),
+            Text(
+              subtitle!,
+              style: const TextStyle(color: Palette.muted, fontSize: 13),
+            ),
+          ],
         ],
       );
       if (constraints.maxWidth < 660) {
@@ -333,13 +336,12 @@ class UserAvatar extends StatelessWidget {
 
 class EmptyPanel extends StatelessWidget {
   final IconData icon;
-  final String title, message;
+  final String title;
   final Widget? action;
   const EmptyPanel({
     super.key,
     required this.icon,
     required this.title,
-    required this.message,
     this.action,
   });
   @override
@@ -364,12 +366,6 @@ class EmptyPanel extends StatelessWidget {
               title,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 9),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Palette.muted, height: 1.6),
             ),
             if (action != null) ...[const SizedBox(height: 22), action!],
           ],

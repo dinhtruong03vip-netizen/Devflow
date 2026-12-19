@@ -217,19 +217,6 @@ class _DesktopShellState extends State<DesktopShell> {
             ),
           ),
           const SizedBox(height: 23),
-          if (!compact)
-            const Padding(
-              padding: EdgeInsets.fromLTRB(28, 0, 0, 9),
-              child: Text(
-                'KHÔNG GIAN LÀM VIỆC',
-                style: TextStyle(
-                  color: Color(0xFF6E9195),
-                  fontSize: 8,
-                  letterSpacing: 1.5,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
           navItem(
             AppView.overview,
             'Tổng quan',
@@ -483,14 +470,6 @@ class _DesktopShellState extends State<DesktopShell> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          const SizedBox(height: 3),
-                          const Text(
-                            'Tài khoản cá nhân',
-                            style: TextStyle(
-                              fontSize: 9,
-                              color: Color(0xFF7D9DA2),
-                            ),
-                          ),
                         ],
                       ),
                     ),
@@ -713,9 +692,7 @@ class _DesktopShellState extends State<DesktopShell> {
     if (store.workspace == null) {
       return EmptyPanel(
         icon: Icons.workspaces_outline,
-        title: 'Bắt đầu không gian của riêng bạn',
-        message:
-            'Tạo workspace để cùng nhóm tổ chức dự án, lên kế hoạch và theo dõi từng bước tiến.',
+        title: 'Chưa có workspace',
         action: FilledButton.icon(
           onPressed: () => AppForms.workspace(context, store),
           icon: const Icon(Icons.add_rounded, size: 18),
@@ -730,10 +707,7 @@ class _DesktopShellState extends State<DesktopShell> {
     if (store.project == null) {
       return EmptyPanel(
         icon: Icons.folder_open_outlined,
-        title: 'Một dự án mới, một khởi đầu mới',
-        message: store.canManage
-            ? 'Workspace đã sẵn sàng. Tạo dự án đầu tiên để bắt đầu phân chia công việc.'
-            : 'Quản trị viên sẽ tạo dự án để nhóm bắt đầu làm việc. Bạn có thể xem danh sách thành viên trong lúc chờ.',
+        title: 'Chưa có dự án',
         action: store.canManage
             ? FilledButton.icon(
                 onPressed: () => AppForms.project(context, store),
@@ -766,10 +740,7 @@ class _DesktopShellState extends State<DesktopShell> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const PageHeading(
-          'Công việc của tôi',
-          'Những việc bạn đang phụ trách, trên tất cả dự án trong workspace.',
-        ),
+        const PageHeading('Công việc của tôi'),
         const SizedBox(height: 22),
         Row(
           children: [
@@ -799,9 +770,9 @@ class _DesktopShellState extends State<DesktopShell> {
               : rows.isEmpty
               ? EmptyPanel(
                   icon: Icons.checklist_rounded,
-                  title: 'Bạn đã có một góc làm việc gọn gàng',
-                  message:
-                      'Các công việc được giao cho bạn trong workspace sẽ xuất hiện ở đây.',
+                  title: onlyOpenWork
+                      ? 'Không có công việc đang mở'
+                      : 'Không có công việc phù hợp',
                   action: OutlinedButton(
                     onPressed: () => navigate(AppView.board),
                     child: const Text('Xem bảng công việc'),

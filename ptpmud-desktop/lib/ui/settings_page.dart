@@ -163,10 +163,7 @@ class _SettingsPageState extends State<SettingsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const PageHeading(
-              'Cài đặt',
-              'Quản lý hồ sơ, workspace và không gian làm việc của bạn.',
-            ),
+            const PageHeading('Cài đặt'),
             const SizedBox(height: 24),
             Surface(
               child: Column(
@@ -446,7 +443,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Để đổi máy chủ, đăng xuất rồi chọn “Đổi máy chủ” trên màn hình đăng nhập.',
+                    'Đăng xuất để đổi máy chủ.',
                     style: TextStyle(fontSize: 11, color: Palette.muted),
                   ),
                 ],

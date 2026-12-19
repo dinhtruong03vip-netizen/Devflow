@@ -35,7 +35,7 @@ class OverviewPage extends StatelessWidget {
         children: [
           PageHeading(
             'Tổng quan',
-            store.project?.name ?? 'Không gian làm việc',
+            subtitle: store.project?.name,
             actions: [
               Pill(
                 shortDate(DateTime.now(), year: true),
@@ -67,35 +67,24 @@ class OverviewPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'MỖI BƯỚC TIẾN ĐỀU QUAN TRỌNG',
-                          style: TextStyle(
-                            color: Palette.primary,
-                            fontSize: 9,
-                            letterSpacing: 1.6,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
                         Text(
-                          'Chào ${store.account?.displayName.split(' ').last ?? 'bạn'}, cùng bắt nhịp nhé.',
+                          active?.name ?? 'Chưa có sprint đang chạy',
                           style: const TextStyle(
                             fontSize: 23,
                             fontWeight: FontWeight.w700,
                             letterSpacing: -.6,
                           ),
                         ),
-                        const SizedBox(height: 10),
-                        Text(
-                          active == null
-                              ? 'Sắp xếp ưu tiên, chia sẻ kế hoạch và cùng nhóm tiến về phía trước.'
-                              : '${active.name} đang diễn ra · ${shortDate(active.startDate)} – ${shortDate(active.endDate)}',
-                          style: const TextStyle(
-                            color: Color(0xFF608275),
-                            fontSize: 12,
-                            height: 1.7,
+                        if (active != null) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            'Sprint hiện tại · ${shortDate(active.startDate)} – ${shortDate(active.endDate)}',
+                            style: const TextStyle(
+                              color: Palette.muted,
+                              fontSize: 12,
+                            ),
                           ),
-                        ),
+                        ],
                         const SizedBox(height: 19),
                         OutlinedButton.icon(
                           onPressed: () => store.navigate(
@@ -140,7 +129,6 @@ class OverviewPage extends StatelessWidget {
                     total,
                     Icons.layers_outlined,
                     const Color(0xFF557BAD),
-                    'Trong dự án hiện tại',
                   ),
                   statCard(
                     width,
@@ -148,7 +136,6 @@ class OverviewPage extends StatelessWidget {
                     store.issues.where((i) => i.status == 'IN_PROGRESS').length,
                     Icons.timelapse_rounded,
                     const Color(0xFF8A68C3),
-                    'Từng bước tiến về đích',
                   ),
                   statCard(
                     width,
@@ -156,7 +143,6 @@ class OverviewPage extends StatelessWidget {
                     done,
                     Icons.task_alt_rounded,
                     Palette.primary,
-                    '${percentage.toStringAsFixed(0)}% tổng công việc',
                   ),
                   statCard(
                     width,
@@ -164,9 +150,6 @@ class OverviewPage extends StatelessWidget {
                     overdue,
                     Icons.event_busy_outlined,
                     overdue > 0 ? Palette.red : Palette.muted,
-                    overdue > 0
-                        ? 'Cần ưu tiên xử lý'
-                        : 'Mọi thứ đang đúng nhịp',
                   ),
                 ],
               );
@@ -246,7 +229,7 @@ class OverviewPage extends StatelessWidget {
                         height: 208,
                         child: Center(
                           child: Text(
-                            'Chưa có công việc cần theo dõi hạn.',
+                            'Chưa có hạn công việc.',
                             style: TextStyle(
                               color: Palette.muted,
                               fontSize: 12,
@@ -371,7 +354,7 @@ class OverviewPage extends StatelessWidget {
                     padding: EdgeInsets.symmetric(vertical: 32),
                     child: Center(
                       child: Text(
-                        'Chưa có công việc đang thực hiện. Chọn một việc để bắt đầu nhé.',
+                        'Chưa có công việc đang thực hiện.',
                         style: TextStyle(color: Palette.muted, fontSize: 12),
                       ),
                     ),
@@ -499,7 +482,7 @@ class OverviewPage extends StatelessWidget {
                                 Text(
                                   p.description?.isNotEmpty == true
                                       ? p.description!
-                                      : '${p.key} · Không gian cho ý tưởng và công việc',
+                                      : p.key,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
@@ -541,7 +524,6 @@ class OverviewPage extends StatelessWidget {
     int value,
     IconData icon,
     Color color,
-    String note,
   ) => SizedBox(
     width: width,
     child: Surface(
@@ -575,11 +557,6 @@ class OverviewPage extends StatelessWidget {
               fontWeight: FontWeight.w700,
               letterSpacing: -1,
             ),
-          ),
-          const SizedBox(height: 5),
-          Text(
-            note,
-            style: const TextStyle(color: Palette.muted, fontSize: 10),
           ),
         ],
       ),

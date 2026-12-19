@@ -14,9 +14,6 @@ class InboxPage extends StatelessWidget {
     children: [
       PageHeading(
         'Hộp thư',
-        store.unreadCount == 0
-            ? 'Bạn đã cập nhật tất cả thông báo.'
-            : '${store.unreadCount} thông báo chưa đọc đang chờ bạn.',
         actions: [
           OutlinedButton.icon(
             onPressed: store.unreadCount == 0 || store.noticesLoading
@@ -59,11 +56,11 @@ class InboxPage extends StatelessWidget {
       if (store.noticesLoading) const LinearProgressIndicator(minHeight: 2),
       Expanded(
         child: store.notices.isEmpty
-            ? const EmptyPanel(
+            ? EmptyPanel(
                 icon: Icons.mark_email_read_outlined,
-                title: 'Một hộp thư gọn gàng',
-                message:
-                    'Thông báo giao việc, bình luận và nhắc hạn sẽ xuất hiện ở đây.',
+                title: store.unreadOnly
+                    ? 'Không có thông báo chưa đọc'
+                    : 'Chưa có thông báo',
               )
             : ListView.separated(
                 itemCount:
@@ -121,15 +118,6 @@ class InboxPage extends StatelessWidget {
                                           ? FontWeight.w500
                                           : FontWeight.w700,
                                       fontSize: 13,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 6),
-                                  Text(
-                                    subtitle(notice),
-                                    style: const TextStyle(
-                                      color: Palette.muted,
-                                      fontSize: 12,
-                                      height: 1.6,
                                     ),
                                   ),
                                   const SizedBox(height: 9),
@@ -198,41 +186,27 @@ class InboxPage extends StatelessWidget {
     'OWNERSHIP_TRANSFERRED' => Icons.admin_panel_settings_outlined,
     _ => Icons.people_outline_rounded,
   };
-  String title(Notice notice) => switch (notice.type) {
-    'ISSUE_ASSIGNED' => 'Bạn có công việc mới',
-    'ISSUE_COMMENTED' => 'Có trao đổi mới trong công việc',
-    'ISSUE_OVERDUE' => 'Công việc đã quá hạn',
-    'ISSUE_DUE_TODAY' => 'Công việc đến hạn hôm nay',
-    'MEMBER_ADDED' => 'Chào mừng đến workspace',
-    'MEMBER_REMOVED' => 'Quyền truy cập workspace đã thay đổi',
-    'ROLE_CHANGED' => 'Vai trò của bạn đã được cập nhật',
-    'OWNERSHIP_TRANSFERRED' => 'Bạn đã trở thành chủ sở hữu workspace',
-    _ => 'Cập nhật từ nhóm',
-  };
-  String subtitle(Notice notice) {
+  String title(Notice notice) {
     final key = RegExp(
       r'[A-Z][A-Z0-9]{1,9}-\d+',
     ).firstMatch(notice.message)?.group(0);
-    return switch (notice.type) {
-      'ISSUE_ASSIGNED' =>
-        key == null
-            ? 'Một thành viên đã giao công việc cho bạn.'
-            : 'Bạn được giao $key. Mở công việc để xem chi tiết.',
-      'ISSUE_COMMENTED' =>
-        key == null
-            ? 'Mở công việc để theo dõi cuộc trao đổi.'
-            : 'Có bình luận mới trong $key.',
-      'ISSUE_OVERDUE' =>
-        '${key ?? 'Công việc của bạn'} đã qua hạn hoàn thành. Hãy cùng nhóm cập nhật kế hoạch.',
-      'ISSUE_DUE_TODAY' =>
-        '${key ?? 'Công việc của bạn'} cần hoàn thành trong hôm nay.',
-      'MEMBER_ADDED' =>
-        'Bạn đã được thêm vào một không gian làm việc của nhóm.',
-      'MEMBER_REMOVED' => 'Bạn không còn là thành viên của workspace này.',
-      'ROLE_CHANGED' => 'Mở danh sách thành viên để xem quyền hiện tại.',
-      'OWNERSHIP_TRANSFERRED' =>
-        'Bạn có thể quản lý thành viên, dự án và cài đặt workspace.',
-      _ => notice.message,
+    final label = switch (notice.type) {
+      'ISSUE_ASSIGNED' => 'Bạn được giao công việc',
+      'ISSUE_COMMENTED' => 'Bình luận mới',
+      'ISSUE_OVERDUE' => 'Công việc quá hạn',
+      'ISSUE_DUE_TODAY' => 'Đến hạn hôm nay',
+      'ISSUE_SUBMISSION_CREATED' => 'Có link chờ duyệt',
+      'ISSUE_SUBMISSION_REVIEWED' =>
+        notice.message.contains('approved')
+            ? 'Bàn giao đã duyệt'
+            : 'Yêu cầu chỉnh sửa',
+      'MEMBER_ADDED' => 'Bạn đã được thêm vào workspace',
+      'MEMBER_REMOVED' => 'Bạn không còn trong workspace',
+      'ROLE_CHANGED' => 'Vai trò của bạn đã thay đổi',
+      'OWNERSHIP_TRANSFERRED' => 'Bạn đã trở thành chủ sở hữu',
+      _ => null,
     };
+    if (label == null) return notice.message;
+    return key == null ? label : '$key · $label';
   }
 }

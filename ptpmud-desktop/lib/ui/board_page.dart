@@ -30,7 +30,7 @@ class _BoardPageState extends State<BoardPage> {
       children: [
         PageHeading(
           project?.name ?? 'Bảng công việc',
-          '${rows.length} công việc · Một góc nhìn chung cho cả nhóm',
+          subtitle: '${rows.length} công việc',
           actions: [
             if (store.canWrite)
               FilledButton.icon(
@@ -287,27 +287,18 @@ class _BoardPageState extends State<BoardPage> {
                         : Palette.mint,
                     border: Border.all(
                       color: candidates.isEmpty
-                          ? const Color(0xFFDCE4E7)
+                          ? Colors.transparent
                           : Palette.primary,
                     ),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   alignment: Alignment.center,
-                  child: Text(
-                    candidates.isNotEmpty
-                        ? 'Thả công việc vào đây'
-                        : rows.isEmpty
-                        ? 'Chưa có công việc\ntrong cột này'
-                        : 'Thả để đưa xuống cuối',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: candidates.isEmpty
-                          ? Palette.muted
-                          : Palette.primary,
-                      fontSize: 11,
-                      height: 1.8,
-                    ),
-                  ),
+                  child: candidates.isEmpty
+                      ? null
+                      : const Text(
+                          'Thả vào đây',
+                          style: TextStyle(color: Palette.primary),
+                        ),
                 ),
               ),
             ],
@@ -603,7 +594,6 @@ class IssueTable extends StatelessWidget {
       return EmptyPanel(
         icon: Icons.fact_check_outlined,
         title: 'Không có công việc phù hợp',
-        message: 'Thử đổi bộ lọc hoặc tạo công việc đầu tiên cho dự án.',
         action: store.canWrite
             ? FilledButton.icon(
                 onPressed: () => AppForms.issue(context, store),

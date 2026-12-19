@@ -21,7 +21,6 @@ class SprintsPage extends StatelessWidget {
         children: [
           PageHeading(
             'Sprint',
-            'Chia hành trình thành những chặng có mục tiêu rõ ràng.',
             actions: [
               if (manage)
                 FilledButton.icon(
@@ -37,9 +36,7 @@ class SprintsPage extends StatelessWidget {
               height: 450,
               child: EmptyPanel(
                 icon: Icons.rocket_launch_outlined,
-                title: 'Chuẩn bị chặng đầu tiên',
-                message:
-                    'Lên mục tiêu, chọn thời gian và đưa công việc vào sprint để cả nhóm cùng tập trung.',
+                title: 'Chưa có sprint',
                 action: manage
                     ? FilledButton.icon(
                         onPressed: () => AppForms.sprint(context, store),

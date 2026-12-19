@@ -149,8 +149,6 @@ abstract final class AppForms {
       final result = await showEditor<bool>(
         context,
         title: value == null ? 'Tạo workspace' : 'Chỉnh sửa workspace',
-        subtitle:
-            'Một không gian chung để dự án, công việc và thành viên cùng kết nối.',
         fields: (_, _, errors) => Column(
           children: [
             TextFormField(
@@ -365,7 +363,6 @@ abstract final class AppForms {
               validator: requiredText,
               decoration: InputDecoration(
                 labelText: 'Tên công việc',
-                hintText: 'Cần làm điều gì?',
                 errorText: errors['title'],
               ),
             ),
@@ -375,10 +372,7 @@ abstract final class AppForms {
               minLines: 3,
               maxLines: 7,
               maxLength: 20000,
-              decoration: const InputDecoration(
-                labelText: 'Mô tả',
-                hintText: 'Bối cảnh, yêu cầu và tiêu chí hoàn thành...',
-              ),
+              decoration: const InputDecoration(labelText: 'Mô tả'),
             ),
             const SizedBox(height: 16),
             Row(
@@ -622,8 +616,7 @@ abstract final class AppForms {
       final result = await showEditor<bool>(
         context,
         title: 'Thêm thành viên',
-        subtitle:
-            'Thành viên cần có tài khoản DevFlow đã đăng ký với email này.',
+        subtitle: 'Nhập email đã đăng ký DevFlow.',
         fields: (_, setState, errors) => Column(
           children: [
             TextFormField(
